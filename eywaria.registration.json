@@ -1,0 +1,11 @@
+{
+  "apps": [
+    {
+      "id": "delivery-demo-linked-site",
+      "name": "Delivery demo site (linked library)",
+      "kind": "web-app",
+      "path": ".",
+      "build": { "command": "pnpm run build", "output": "dist" }
+    }
+  ]
+}

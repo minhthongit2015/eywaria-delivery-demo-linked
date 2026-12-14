@@ -1,0 +1,16 @@
+{
+  "name": "eywaria-delivery-demo-linked",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@eywaria-libs/time-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "8.0.14"
+  }
+}
