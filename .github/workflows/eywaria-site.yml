@@ -106,6 +106,7 @@ jobs:
         working-directory: ${{ env.EYWARIA_APP }}
         run: pnpm run build
       - name: Publish to eywaria-site
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
           OUT: ${{ github.workspace }}/${{ env.EYWARIA_APP }}/dist
@@ -124,9 +125,17 @@ jobs:
           git add --all
           if git diff --cached --quiet; then
             echo "The build is the same as the branch already holds."
+            echo "site=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit --quiet --message "Built from $SOURCE"
           git push --quiet origin "HEAD:$BRANCH"
+          echo "site=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "::notice::$BRANCH is now $(git rev-parse HEAD), built from $SOURCE"
+      # Its name is how this system learns what the host now serves: a run's outputs cannot be read from outside.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eywaria-output site=${{ steps.publish.outputs.site }}
+          path: ${{ env.EYWARIA_APP }}/package.json
+          retention-days: 90
