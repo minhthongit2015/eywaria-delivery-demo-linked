@@ -11,8 +11,24 @@ on:
     branches: ["main"]
   workflow_dispatch:
     inputs:
+      deployment:
+        description: "The deployment this run belongs to"
+        required: true
+        type: string
+      version:
+        description: "The version the files carry, like 1.4.0"
+        required: true
+        type: string
       sha:
-        description: "The commit to build. Empty for the head of the branch run from."
+        description: "The commit to build"
+        required: true
+        type: string
+      build_number:
+        description: "The build number app stores order by, higher every time"
+        required: true
+        type: string
+      platforms:
+        description: "What to build, separated by commas. Empty builds everything the app has"
         required: false
         type: string
 
