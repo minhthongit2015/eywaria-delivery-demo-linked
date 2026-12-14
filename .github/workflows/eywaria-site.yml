@@ -102,6 +102,12 @@ jobs:
           VARIABLES: ${{ toJSON(vars) }}
         run: |
           node -e 'const fs = require("node:fs"); for (const [name, value] of Object.entries(JSON.parse(process.env.VARIABLES))) fs.appendFileSync(process.env.GITHUB_ENV, name + "<<EYWARIA_EOF\n" + value + "\nEYWARIA_EOF\n");'
+      - name: The secrets this system wrote, for the build, masked
+        env:
+          SECRETS: ${{ toJSON(secrets) }}
+          NAMES: ${{ vars.EYWARIA_SECRETS }}
+        run: |
+          node -e 'const fs = require("node:fs"); const all = JSON.parse(process.env.SECRETS); for (const name of (process.env.NAMES || "").split(",").filter(Boolean)) { const value = all[name]; if (value === undefined) continue; for (const line of value.split("\n")) if (line) console.log("::add-mask::" + line); fs.appendFileSync(process.env.GITHUB_ENV, name + "<<EYWARIA_EOF\n" + value + "\nEYWARIA_EOF\n"); }'
       - name: Build
         working-directory: ${{ env.EYWARIA_APP }}
         run: pnpm run build
